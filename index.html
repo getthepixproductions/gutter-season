@@ -70,6 +70,9 @@ header .title{font-weight:800;font-size:18px;letter-spacing:.3px;line-height:1.1
 header .title span{color:var(--orange)}
 header .sub{font-size:13px;color:var(--muted)}
 #coins{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--gold);font-size:16px;background:var(--s2);padding:6px 10px 6px 6px;border-radius:999px}
+#musicBtn{width:34px;height:34px;border:0;border-radius:999px;background:var(--s2);color:var(--gold);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+#musicBtn svg{width:18px;height:18px;display:block}
+#musicBtn.off{color:var(--muted);opacity:.8}
 #sync{width:44px;height:44px;border:0;border-radius:12px;background:var(--s2);display:grid;place-items:center;cursor:pointer;position:relative}
 #sync svg{width:24px;height:24px;display:block;filter:drop-shadow(0 0 6px currentColor)}
 #sync svg.spin{animation:spin 0.9s linear infinite}
@@ -454,6 +457,7 @@ C736.15 1011.32 736.02 1006.1 734.5 1001Z"/></svg>
       <div class="title">Gutter <span>Season</span></div>
       <div class="sub" id="seasonLbl">—</div>
     </div>
+    <button id="musicBtn" onclick="music.toggle()"></button>
     <div id="coins"></div>
     <button id="sync" title="Sync with Google Sheet"></button>
   </header>
