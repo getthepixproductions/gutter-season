@@ -187,14 +187,22 @@ textarea.in{min-height:80px;resize:vertical}
 .pin .lbl{position:absolute;top:42px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:600;background:rgba(15,12,38,.85);padding:1px 7px;border-radius:99px;color:var(--text);pointer-events:none}
 
 /* ---------- call-in button ---------- */
-#dock{position:fixed;left:12px;right:12px;bottom:calc(84px + var(--safe-b));z-index:20;display:flex;gap:10px;align-items:stretch;pointer-events:none}
+#dock{position:fixed;left:12px;right:12px;bottom:calc(84px + var(--safe-b));z-index:20;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch;pointer-events:none}
+#curJob{grid-column:1;grid-row:1}#dock #nextJob{grid-column:1;grid-row:2}#dock #fab{grid-column:2;grid-row:2}
+#curJob.hide{display:none}
 #dock.hide{display:none}
 #dock>button{pointer-events:auto}
-#nextJob{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:18px;padding:8px 12px;min-height:58px;text-align:left;
+#nextJob,#curJob{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:18px;padding:8px 12px;min-height:58px;text-align:left;
   background:rgba(26,21,64,.94);color:var(--text);font:inherit;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#nextJob:active,#fab:active{transform:translateY(3px)}
+#nextJob:active,#curJob:active,#fab:active{transform:translateY(3px)}
 #nextJob.hide{display:none}
-#nextJob .nx{flex:1;min-width:0;line-height:1.2}
+#nextJob .nx,#curJob .nx{flex:1;min-width:0;line-height:1.2}
+#curJob{border-color:#2fbf62;background:rgba(14,74,40,.95);box-shadow:0 6px 0 rgba(0,0,0,.35),0 0 18px -4px rgba(57,214,112,.7)}
+#curJob .k{font-size:11px;font-weight:700;letter-spacing:1px;color:#7dffa8}
+#curJob .n{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#curJob .a{font-size:13px;color:#b9e8c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#curJob .nxp{flex:none;width:44px;height:44px;border-radius:50%;background:#0a2a18 center/cover no-repeat;border:2.5px solid #39d670;box-shadow:0 0 10px -2px #39d670}
+#curJob .go{flex:none;width:38px;height:38px;border-radius:12px;background:#39d670;color:#062614;display:grid;place-items:center;font-weight:800;font-size:22px}
 #nextJob .k{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--gold)}
 #nextJob .n{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #nextJob .a{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -482,7 +490,7 @@ C736.15 1011.32 736.02 1006.1 734.5 1001Z"/></svg>
   </main>
   <nav id="nav"></nav>
 </div>
-<div id="dock"><button id="nextJob" onclick="goNext()"></button>
+<div id="dock"><button id="curJob" class="hide" onclick="goCurrent()"></button><button id="nextJob" onclick="goNext()"></button>
 <button id="fab" onclick="updateRoute()" title="Update route from the sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg><span>Route</span></button></div>
 <div id="leaves"></div>
 <div class="modal" id="modal"><div class="sheet" id="modalBody"></div></div>
