@@ -166,7 +166,16 @@ textarea.in{min-height:80px;resize:vertical}
 #mapPop.on ~ #mapOff{display:none!important}
 .pin{cursor:pointer;transition:transform .15s}
 .pin .ic{--sz:38px;background:#120e30}
-.pin.sel{transform:scale(1.3);z-index:9!important}
+.pinIn{position:relative;transform:scale(var(--pz,1));transition:transform .18s ease-out}
+.pin.sel{z-index:9!important} .pin.sel .pinIn{transform:scale(calc(var(--pz,1) * 1.3))}
+.metruck .truck{position:relative;width:62px;height:43px;animation:hop 1.3s steps(1) infinite}
+.metruck .truck img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.metruck .truck img.f2{animation:wheel .26s steps(1) infinite}
+.metruck .lbl{top:46px}
+.metruck .pinIn{transform:scale(calc(1 + (var(--pz,1) - 1) * .5))}
+@keyframes wheel{0%{opacity:0}50%{opacity:1}}
+@keyframes hop{0%{transform:translateY(0)}62%{transform:translateY(-3px)}70%{transform:translateY(-6px)}78%{transform:translateY(-3px)}86%{transform:translateY(0)}92%{transform:translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){.metruck .truck{animation:none}}
 .pin.done{opacity:.25}
 .pin.done.sel{opacity:1}
 .pin.sel .ic{animation:pulse 1.1s ease-in-out infinite}
