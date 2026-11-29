@@ -275,7 +275,7 @@ textarea.in{min-height:80px;resize:vertical}
 .inv-bar{position:fixed;left:0;right:0;bottom:0;z-index:81;background:var(--s1);border-top:1px solid var(--line);padding:8px 8px calc(8px + var(--safe-b));display:flex;justify-content:center}
 .inv-bar{gap:8px}
 .inv-bar .btn{flex:1;max-width:200px;margin:0}
-.paper{background:#fff;color:#111;max-width:640px;margin:0 auto;padding:28px 26px;font-family:'Poppins',Arial,sans-serif;font-size:14px;line-height:1.45;border-radius:4px}
+.paper{position:relative;background:#fff;color:#111;max-width:640px;margin:0 auto;padding:28px 26px;font-family:'Poppins',Arial,sans-serif;font-size:14px;line-height:1.45;border-radius:4px}
 .paper .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:3px solid #111;padding-bottom:12px}
 .paper .top svg{width:100px;height:100px;color:#111}
 .paper h1{font-size:28px;margin:0 0 4px;letter-spacing:3px;font-weight:800}
@@ -291,6 +291,9 @@ textarea.in{min-height:80px;resize:vertical}
 .paper .venmo svg{width:96px;height:96px;flex:none}
 .paper .foot{margin-top:22px;padding-top:10px;border-top:1px dashed #999;font-size:13px;text-align:center}
 .inv-note{max-width:640px;margin:0 auto 10px;padding:12px 14px;border-radius:14px;background:var(--gold);color:#2a0f00;font-weight:600}
+.paper .stampRow{display:flex;justify-content:flex-end;margin:18px 10px 4px}
+.paper .stamp{display:inline-block;white-space:nowrap;border:5px solid #18843a;color:#18843a;font-weight:800;font-size:clamp(24px,7vw,40px);letter-spacing:3px;margin:10px 0 14px;padding:2px 18px;border-radius:10px;transform:rotate(-12deg);opacity:.9;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paper .paidnote{margin-top:16px;font-size:15px;font-weight:600;color:#18843a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media print{
   @page{margin:.4in}
   html,body{background:#fff!important;overflow:visible!important;height:auto}
