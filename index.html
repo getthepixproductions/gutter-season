@@ -127,6 +127,32 @@ nav button.on{color:var(--orange);background:rgba(255,138,61,.1)}
 .pin.lunch img{width:62px}
 .pin.lunch .lunchTag{position:absolute;left:50%;top:-16px;transform:translateX(-50%);white-space:nowrap;background:#39d670;color:#062614;font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px}
 .foodpop img{width:100%;max-width:300px;display:block;margin:4px auto 8px}
+#lunchLb{position:fixed;inset:0;z-index:85;background:rgba(5,3,18,.72);display:flex;align-items:center;justify-content:center}
+#lunchLb .box{position:relative;width:min(360px,92vw);background:var(--s1);border:2px solid #39d670;border-radius:22px;padding:22px 18px 18px;text-align:center;box-shadow:0 0 30px rgba(57,214,112,.35);animation:rise .2s ease-out}
+#lunchLb .x{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:10px;border:0;background:var(--s3);color:#cfc8ff;font-size:16px;cursor:pointer}
+#lunchLb img{width:240px;max-width:80%;display:block;margin:4px auto 10px}
+#lunchLb .k{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#7dffa8}
+#lunchLb h2{margin:2px 0 4px;font-size:22px} #lunchLb .q{color:var(--muted);margin-bottom:14px}
+#lunchLb .ate{width:100%;min-height:56px;border:0;border-radius:14px;background:#39d670;color:#062614;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+#lunchSt{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 50% 45%,rgba(57,214,112,.22),rgba(5,3,18,.9) 65%)}
+#lunchSt canvas{width:280px;max-width:80vw;image-rendering:pixelated;image-rendering:crisp-edges;transform:scale(.2);opacity:0;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .3s}
+#lunchSt canvas.in{transform:scale(1);opacity:1} #lunchSt canvas.shake{animation:lshk .18s}
+@keyframes lshk{25%{transform:translate(-4px,2px)}50%{transform:translate(4px,-2px)}75%{transform:translate(-2px,1px)}}
+.lcrumb{position:fixed;width:8px;height:8px;pointer-events:none;z-index:91;animation:lcrumb .8s ease-out forwards}
+@keyframes lcrumb{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+.lchomp{position:fixed;z-index:92;font-weight:800;font-size:22px;color:#fff;text-shadow:0 3px 0 #000;animation:lpop .6s ease-out forwards;pointer-events:none}
+@keyframes lpop{0%{transform:scale(.4);opacity:0}30%{transform:scale(1.2);opacity:1}100%{transform:translateY(-30px);opacity:0}}
+#lunchSt .hp{margin-top:18px;width:260px;opacity:0;transition:opacity .3s} #lunchSt .hp.on{opacity:1}
+#lunchSt .hp .lbl{display:flex;justify-content:space-between;font-weight:800;font-size:14px;letter-spacing:1px;margin-bottom:4px}
+#lunchSt .hp .bar{height:22px;border:3px solid #fff;background:#120e30;padding:2px;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+#lunchSt .hp .fill{height:100%;width:8%;background:repeating-linear-gradient(90deg,var(--c,#ff4d5e) 0 10px,rgba(0,0,0,.18) 10px 12px);transition:width 1.2s steps(20)}
+.lheart{position:fixed;z-index:92;width:22px;height:20px;pointer-events:none;animation:lheart 1s ease-out forwards}
+@keyframes lheart{0%{transform:scale(.3);opacity:0}20%{opacity:1;transform:scale(1)}100%{transform:translate(var(--dx),-90px) scale(.8);opacity:0}}
+#lunchSt .plus{font-weight:800;font-size:34px;color:#7dffa8;text-shadow:0 4px 0 #062614;margin-top:14px;opacity:0;transform:scale(.4);transition:all .35s cubic-bezier(.2,1.6,.4,1)}
+#lunchSt .plus.on{opacity:1;transform:scale(1)}
+#lunchSt .phrase{font-weight:800;font-size:30px;color:var(--gold);text-shadow:0 4px 0 #3a2400;margin-top:4px;letter-spacing:1px;text-align:center;padding:0 12px;opacity:0;transform:translateY(10px);transition:all .4s}
+#lunchSt .phrase.on{opacity:1;transform:none}
+#lunchSt .tag{font-weight:700;font-size:12px;letter-spacing:2px;color:#cfc8ff;margin-top:6px;opacity:0;transition:opacity .4s} #lunchSt .tag.on{opacity:1}
 .pin .dwdTag{position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:#e8b27a;color:#2a1a08;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px;letter-spacing:.5px}
 body.embed header,body.embed #nav,body.embed #dock,body.embed #leaves,body.embed #v-map{display:none!important}
 body.embed .embedHide{display:none!important}
