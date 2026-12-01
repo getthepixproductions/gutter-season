@@ -120,6 +120,13 @@ nav button.on{color:var(--orange);background:rgba(255,138,61,.1)}
 .btn.nts{background:transparent;color:#ff6b78;border:2px solid var(--red);box-shadow:none}
 .btn.pick{background:#fff;color:#111}
 .pin.dwd .pinIn > .ic{opacity:.5;filter:grayscale(.7)}
+.mapctl button#mFood.on{background:#fff;color:#1a1033;border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.45)}
+.pin.food .pinIn{transform-origin:50% 100%}
+.pin.food img{width:48px;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.pin.food .fp{position:absolute;right:-8px;top:-8px;width:20px;height:20px;border-radius:50%;background:#120e30;border:2px solid #fff;color:#fff;font-weight:800;font-size:15px;line-height:16px;text-align:center}
+.pin.lunch img{width:62px}
+.pin.lunch .lunchTag{position:absolute;left:50%;top:-16px;transform:translateX(-50%);white-space:nowrap;background:#39d670;color:#062614;font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px}
+.foodpop img{width:100%;max-width:300px;display:block;margin:4px auto 8px}
 .pin .dwdTag{position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:#e8b27a;color:#2a1a08;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px;letter-spacing:.5px}
 body.embed header,body.embed #nav,body.embed #dock,body.embed #leaves,body.embed #v-map{display:none!important}
 body.embed .embedHide{display:none!important}
@@ -512,6 +519,7 @@ C736.15 1011.32 736.02 1006.1 734.5 1001Z"/></svg>
       <div class="mapctl">
         <button id="mFit" title="Show all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         <button id="mMe" title="My location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+        <button id="mFood" title="Food stops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.2-3.5 4-3.5 7.5 0 1.7.9 2.5 3.5 2.5"/></svg></button>
       </div>
       <div id="mapPop"></div>
     </section>
