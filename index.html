@@ -201,7 +201,9 @@ textarea.in{min-height:80px;resize:vertical}
 .pin.cur .ic{color:#39d670!important;box-shadow:0 0 14px -1px #39d670,0 0 0 3px rgba(57,214,112,.25)}
 .pin.cur .ic svg{color:#39d670}
 .curTruck{position:absolute;right:-13px;bottom:-8px;width:34px;height:24px;z-index:3;pointer-events:none;
-  filter:drop-shadow(2px 0 0 #39d670) drop-shadow(-2px 0 0 #39d670) drop-shadow(0 2px 0 #39d670) drop-shadow(0 -2px 0 #39d670) drop-shadow(0 0 6px rgba(57,214,112,.8))}
+  --tc:#39d670;filter:drop-shadow(2px 0 0 var(--tc)) drop-shadow(-2px 0 0 var(--tc)) drop-shadow(0 2px 0 var(--tc)) drop-shadow(0 -2px 0 var(--tc)) drop-shadow(0 0 6px var(--tc))}
+.pin.here{opacity:1!important;z-index:15!important}
+.pin.here .curTruck{--tc:currentColor}
 .curTruck img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .curTruck img.f2{animation:wheel .26s steps(1) infinite}
 #map.atjob .metruck{display:none}
