@@ -361,9 +361,10 @@ textarea.in{min-height:80px;resize:vertical}
 .toast.on{display:block;animation:rise .18s ease-out}
 
 /* ---------- invoice ---------- */
-#invoice{position:fixed;inset:0;z-index:80;background:#3a3550;display:none;overflow:auto;padding:12px 8px 190px}
+body:has(#invoice.on) #dock{display:none!important}
+#invoice{position:fixed;inset:0;z-index:89;background:#3a3550;display:none;overflow:auto;padding:12px 8px 190px}
 #invoice.on{display:block}
-.inv-bar{position:fixed;left:0;right:0;bottom:0;z-index:81;background:var(--s1);border-top:1px solid var(--line);padding:8px 8px calc(8px + var(--safe-b));display:flex;justify-content:center}
+.inv-bar{position:fixed;left:0;right:0;bottom:0;z-index:89;background:var(--s1);border-top:1px solid var(--line);padding:8px 8px calc(8px + var(--safe-b));display:flex;justify-content:center}
 .inv-bar{gap:8px}
 .inv-bar .btn{flex:1;max-width:200px;margin:0}
 .inv-bar{flex-wrap:wrap}
@@ -393,7 +394,9 @@ textarea.in{min-height:80px;resize:vertical}
 @media print{
   @page{margin:.4in}
   html,body{background:#fff!important;overflow:visible!important;height:auto}
-  #app,#leaves,#fab,.modal,.toast,.inv-bar,.inv-note,.burst{display:none!important}
+  /* only the black-and-white bill prints: nothing else from the app (next-stop card, timer, popups, buttons) */
+  body > *:not(#invoice){display:none!important}
+  #app,#leaves,#fab,#dock,.modal,.toast,.inv-bar,.inv-note,.burst{display:none!important}
   #invoice{position:static;display:block!important;background:#fff;padding:0;overflow:visible}
   .paper{max-width:none;padding:0}
 }
